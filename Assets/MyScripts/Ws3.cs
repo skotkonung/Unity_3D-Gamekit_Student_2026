@@ -20,4 +20,9 @@ public class Ws3 : MonoBehaviour
     {
         playerHP -= dmg;
     }
+    
+    public void PrintDebugMessage(string message)
+    {
+        Debug.Log(message + " from " + gameObject.name);
+    }
 }
