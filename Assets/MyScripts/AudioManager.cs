@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using FMOD.Studio;
 using FMODUnity;
 using NUnit.Framework;
@@ -12,6 +13,9 @@ public class AudioManager : MonoBehaviour
     private bool inCombat = false;
     public EventReference combatRef;
     private EventInstance combatInstance;
+
+    Dictionary<string, VCA> vcaDictionary = new Dictionary<string, VCA>();
+    private VCA vcaVariable;
     
     private Coroutine combatCoroutine;
     public float combatTime;
@@ -34,12 +38,17 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         combatInstance = RuntimeManager.CreateInstance(combatRef);
+        vcaVariable = RuntimeManager.GetVCA("vca:/Master");
+        vcaDictionary.Add("Master", vcaVariable);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (vcaDictionary.ContainsKey("Master"))
+        {
+            
+        }
     }
 
     public void Combat()
